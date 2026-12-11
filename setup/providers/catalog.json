@@ -15,6 +15,11 @@
       "id": "infobip",
       "displayName": "Infobip",
       "file": "infobip.json"
+    },
+    {
+      "id": "kwtsms",
+      "displayName": "kwtSMS",
+      "file": "kwtsms.json"
     }
   ]
 }

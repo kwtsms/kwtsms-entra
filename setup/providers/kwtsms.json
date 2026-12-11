@@ -1,0 +1,38 @@
+{
+  "deployment": {
+    "enabled": true,
+    "providerName": "kwtSMS",
+    "languages": ["python"],
+    "supportedEndpointRegions": ["global"],
+    "authentication": {
+      "mode": "apiKey",
+      "identityKeyVaultSecretName": "kwtsms-api-username",
+      "keyVaultSecretName": "kwtsms-api-password"
+    },
+    "environmentVariables": {
+      "KWTSMS_SENDER_ID": {
+        "displayName": "kwtSMS Sender ID",
+        "description": "Your private Sender ID, exactly as registered in your kwtSMS account (case-sensitive). Use a Transactional Sender ID for sign-in codes.",
+        "source": "input",
+        "required": true,
+        "validation": { "type": "pattern", "pattern": "^[A-Za-z0-9 ._-]{1,11}$" }
+      },
+      "KWTSMS_TEST_MODE": {
+        "displayName": "kwtSMS test mode",
+        "description": "1 queues every message in your kwtSMS account and never delivers it. 0 sends real codes. Use 0 for sign-in.",
+        "source": "input",
+        "required": false,
+        "default": "0",
+        "validation": { "type": "pattern", "pattern": "^[01]$" }
+      }
+    },
+    "routes": {
+      "global": {
+        "smsEndpoint": "https://www.kwtsms.com/API/send/",
+        "voiceEndpoint": "https://www.kwtsms.com/API/send/",
+        "timeoutMilliseconds": 2500,
+        "retryIntervalSeconds": 30
+      }
+    }
+  }
+}
