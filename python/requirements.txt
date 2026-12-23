@@ -5,4 +5,5 @@ azure-identity>=1.16,<2
 azure-keyvault-secrets>=4.8,<5
 requests>=2.31,<3
 jwcrypto>=1.5,<2
-kwtsms>=0.8,<1
+# One exact version: this package runs in the process that holds the API password.
+kwtsms==0.9.0

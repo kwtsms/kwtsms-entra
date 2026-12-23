@@ -55,7 +55,7 @@ We recommend a separate kwtSMS account for Entra sign-in codes with only the cre
    | `kwtsms-api-password` | Your kwtSMS API password |
 
    When you change the API password in kwtSMS, add a new version of `kwtsms-api-password` the same day.
-5. **IP lock.** If your kwtSMS account allows API calls only from listed IP addresses, the Function's outbound IP addresses must be on that list. Azure's shared outbound addresses can change, so give the Function a fixed outbound IP (a NAT gateway) and list that one address. Otherwise keep the IP lock off for this account.
+5. **IP lock.** If your kwtSMS account allows API calls only from listed IP addresses, the Function's outbound IP addresses must be on that list. Azure's shared outbound addresses can change, so give the Function a fixed outbound IP (a NAT gateway) and list that one address. Otherwise keep the IP lock off, and then you must use a separate kwtSMS account with a low balance for this Function.
 6. Continue with Microsoft's [Step 4: Update the authentication method policy](docs/Set%20up%20SMS%20and%20voice%20with%20your%20own%20telephony%20provider%20by%20using%20APIs%20-%20BYOT.md#step-4-update-the-authentication-method-policy) and [Step 5: Test the integration](docs/Set%20up%20SMS%20and%20voice%20with%20your%20own%20telephony%20provider%20by%20using%20APIs%20-%20BYOT.md#step-5-test-the-integration). Start in evaluation mode, then move one test user to production.
 
 ## Test mode
