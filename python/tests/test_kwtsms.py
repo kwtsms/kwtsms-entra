@@ -174,3 +174,15 @@ def test_logs_hold_no_number_code_or_login(monkeypatch, caplog):
     dumped = " ".join(caplog.text.split()) + " " + " ".join(str(r.__dict__) for r in caplog.records)
     for private in ("96550001234", "012345", USERNAME, PASSWORD, "balance-after"):
         assert private not in dumped
+
+
+@pytest.mark.parametrize("region", ["global", "eu"])
+def test_both_setup_routes_send_to_the_same_kwtsms_address(region):
+    # Setup picks the route from the directory and rejects a provider without it.
+    deployment = json.loads(PROFILE.read_text(encoding="utf-8"))["deployment"]
+    assert deployment["supportedEndpointRegions"] == ["global", "eu"]
+    route = deployment["routes"][region]
+    assert route["smsEndpoint"] == ENDPOINT
+    assert 0 < route["timeoutMilliseconds"] <= 2500
+    request = KwtSmsProvider().build_request("sms", route["smsEndpoint"], _delivery(), CREDENTIAL, ENV)
+    assert request.url == ENDPOINT

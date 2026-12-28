@@ -23,10 +23,25 @@ Microsoft Entra ID sends an encrypted request to the Function in your subscripti
 2. **A private Transactional Sender ID.** Sign-in codes need your own Sender ID, approved as Transactional. Do not use the shared `KWT-SMS` Sender ID: it is for testing only, delivery takes 120 seconds or more, and blacklisted or Virgin numbers do not receive it. Approval takes time, so request it first.
 3. **Coverage for every country your users sign in from.** Numbers in a country that is not active on your account are refused. Ask kwtSMS support to add countries.
 4. **Credits.** Every code uses credits. A code in English uses 1 credit per message. Arabic text uses 70-character pages, so a longer Arabic message can use 2 credits. Set up a low-balance alert or recharge in time: when credits run out, SMS sign-in stops.
-5. **The Microsoft side.** You need a Microsoft Entra workforce tenant, an Azure subscription with a payment method, Azure Cloud Shell (PowerShell), and these roles: Owner (or Contributor + Role Based Access Control Administrator) on the subscription, Privileged Role Administrator, and Authentication Policy Administrator. See [Required permissions](docs/Set%20up%20SMS%20and%20voice%20with%20your%20own%20telephony%20provider%20by%20using%20APIs%20-%20BYOT.md#required-permissions).
+5. **The Microsoft side.** You need a Microsoft Entra workforce tenant, an Azure subscription with a payment method, Azure Cloud Shell (PowerShell), and the roles in [Roles for the person who runs setup](#roles-for-the-person-who-runs-setup).
 6. **A second sign-in method.** Keep Microsoft Authenticator, passkeys (FIDO2) or a Temporary Access Pass enabled for your users. If kwtSMS or the Function cannot be reached, users can still sign in.
 
 We recommend a separate kwtSMS account for Entra sign-in codes with only the credits it needs. Anyone who can read these Key Vault secrets can send SMS from that account.
+
+## Roles for the person who runs setup
+
+| Where | Role | Needed for | Remove it |
+| --- | --- | --- | --- |
+| Azure subscription | **Owner**, or **Contributor** plus **Role Based Access Control Administrator** | Creates the Azure resources and gives the Function its own access | After setup and the test |
+| Microsoft Entra ID | **Privileged Role Administrator** | Gives Microsoft's phone provider application the permission it needs | After setup |
+| Microsoft Entra ID | **Authentication Policy Administrator** | Turns SMS on and points it to your Function | After the last policy change |
+
+- **Contributor alone is not enough.** Setup gives access roles to the Function and to you, and Contributor cannot do that.
+- To add the subscription role: Azure portal > **Subscriptions** > your subscription > **Access control (IAM)** > **Add role assignment**. Role Based Access Control Administrator is under **Privileged administrator roles**. On the **Conditions** tab, choose **Allow user to assign all roles except privileged administrator roles**.
+- The person must also be allowed to create an app registration, or use one that already exists. Creating a separate test user needs **User Administrator**.
+- To see your roles before you start, run `az role assignment list --assignee <your-object-id> --all --query "[].roleDefinitionName" --output tsv`.
+- Remove only the roles of the person. Do not remove the roles of the Function: it needs them to read your kwtSMS login and to work.
+- Setup also gives the person two roles on the new Key Vault: Key Vault Certificates Officer and Key Vault Secrets Officer. Whoever changes the kwtSMS API password later needs Key Vault Secrets Officer.
 
 ## Costs
 

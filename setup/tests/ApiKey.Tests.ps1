@@ -24,6 +24,10 @@ try {
         Assert-Throws { Get-EppProvider -AssetDirectory $AssetDirectory -Provider Sample -EndpointRegion eu -NonInteractive } "does not support.*eu"
         $cyot = @(Get-EppProviderCatalog -AssetDirectory $SetupDirectory)
         Assert (($cyot.id | Sort-Object) -join ',' -ceq 'infobip,kwtsms,soprano,telesign') 'Keep CYOT onboarding providers unchanged; kwtsms is this fork''s BYOT provider.'
+        foreach ($region in 'global', 'eu') {
+            $kwtsms = Get-EppProvider -AssetDirectory $SetupDirectory -Provider kwtsms -EndpointRegion $region -NonInteractive
+            Assert ($kwtsms.Settings.EPP_PROVIDER_ENDPOINT_REGION -ceq $region) "kwtSMS must accept directories on the '$region' route."
+        }
         $sid = 'svc-1234'
         $values = @{ SAMPLE_SERVICE_ID = $sid }
         $resolved = Get-EppProviderEnvironment -ProviderConfiguration $provider -Values $values -NonInteractive
