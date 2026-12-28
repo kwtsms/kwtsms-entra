@@ -9,7 +9,7 @@ Send Microsoft Entra ID SMS sign-in codes (multifactor authentication and self-s
 | Provider ID | `kwtsms` |
 | Runtime | `python` |
 | Channels | SMS only (kwtSMS does not send voice calls) |
-| Endpoint route | `global` (the kwtSMS API is hosted in the United States) |
+| Endpoint route | `global` and `eu`. Setup picks the route from your directory; both use the same kwtSMS API address, hosted in the United States |
 | Repository | `kwtsms/kwtsms-entra` |
 | Source version and package URL | published with the first release |
 

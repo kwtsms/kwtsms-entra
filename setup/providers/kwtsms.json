@@ -3,7 +3,7 @@
     "enabled": true,
     "providerName": "kwtSMS",
     "languages": ["python"],
-    "supportedEndpointRegions": ["global"],
+    "supportedEndpointRegions": ["global", "eu"],
     "authentication": {
       "mode": "apiKey",
       "identityKeyVaultSecretName": "kwtsms-api-username",
@@ -28,6 +28,12 @@
     },
     "routes": {
       "global": {
+        "smsEndpoint": "https://www.kwtsms.com/API/send/",
+        "voiceEndpoint": "https://www.kwtsms.com/API/send/",
+        "timeoutMilliseconds": 2500,
+        "retryIntervalSeconds": 30
+      },
+      "eu": {
         "smsEndpoint": "https://www.kwtsms.com/API/send/",
         "voiceEndpoint": "https://www.kwtsms.com/API/send/",
         "timeoutMilliseconds": 2500,
