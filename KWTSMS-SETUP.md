@@ -80,7 +80,7 @@ Full error list: [kwtSMS API documentation](https://www.kwtsms.com/api-documenta
 
 ## Privacy and security
 
-- The phone number and the message with the code go from your Function to the kwtSMS API in the United States, over HTTPS. Check that this fits your data rules.
+- The phone number and the message with the code go from your Function to the kwtSMS API in the United States, over HTTPS. This is also true for a directory on the `eu` route: the name of the route is not a promise that data stays in Europe. Check that this fits your data rules before you deploy.
 - The Function never writes phone numbers, codes, your API login or kwtSMS answers to its logs.
 - The integration does not limit how many codes are sent. To limit cost from abuse, keep only the countries you need active on your kwtSMS account.
 
