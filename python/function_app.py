@@ -118,6 +118,8 @@ def _send_to_provider(delivery, log):
 
 
 # Azure Easy Auth must enforce authentication; local handler calls are anonymous.
+# Setup waits for a function with this name; without it Azure uses the Python name, send_otp.
+@app.function_name(name="SendOtp")
 @app.route(route="SendOtp", methods=["POST"], auth_level=func.AuthLevel.ANONYMOUS)
 def send_otp(req: func.HttpRequest, context: func.Context = None) -> func.HttpResponse:
     started = time.monotonic()
