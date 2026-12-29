@@ -43,7 +43,7 @@ We recommend a separate kwtSMS account for Entra sign-in codes with only the cre
 - The person must also be allowed to create an app registration, or use one that already exists. Creating a separate test user needs **User Administrator**.
 - To see your roles before you start, run `az role assignment list --assignee <your-object-id> --all --query "[].roleDefinitionName" --output tsv`.
 - Remove only the roles of the person. Do not remove the roles of the Function: it needs them to read your kwtSMS login and to work.
-- Setup also gives the person two roles on the new Key Vault: Key Vault Certificates Officer and Key Vault Secrets Officer. Whoever changes the kwtSMS API password later needs Key Vault Secrets Officer.
+- Setup also gives the person two roles on the new Key Vault: Key Vault Certificates Officer and Key Vault Secrets Officer. Whoever changes the kwtSMS API password later needs Key Vault Secrets Officer. If this person does not maintain the password, remove that role too: it can read the kwtSMS login.
 
 ## Costs
 
