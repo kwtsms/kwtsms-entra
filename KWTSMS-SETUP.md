@@ -2,7 +2,7 @@
 
 Send Microsoft Entra ID SMS sign-in codes (multifactor authentication and self-service password reset) through your kwtSMS account. This is kwtSMS's provider integration for Microsoft's [Bring Your Own Telephony (BYOT)](docs/Set%20up%20SMS%20and%20voice%20with%20your%20own%20telephony%20provider%20by%20using%20APIs%20-%20BYOT.md) framework. It runs as an Azure Function in your own Azure subscription.
 
-> **Status: in development. There is no release yet, so do not deploy it.** This page lists the release link, source version and checksum once a tested release exists.
+> **Status: first release.** Tested with a real Microsoft Entra ID sign-in in December 2026. Download the package from the [release page](https://github.com/kwtsms/kwtsms-entra/releases/tag/epp-packages-6-1-python) and compare its checksum with the one below before you deploy it.
 
 | Value | |
 | --- | --- |
@@ -11,7 +11,9 @@ Send Microsoft Entra ID SMS sign-in codes (multifactor authentication and self-s
 | Channels | SMS only (kwtSMS does not send voice calls) |
 | Endpoint route | `global` and `eu`. Setup picks the route from your directory; both use the same kwtSMS API address, hosted in the United States |
 | Repository | `kwtsms/kwtsms-entra` |
-| Source version and package URL | published with the first release |
+| Package | [`released-package.zip`](https://github.com/kwtsms/kwtsms-entra/releases/download/epp-packages-6-1-python/released-package.zip), Python, version 6.1 ([release page](https://github.com/kwtsms/kwtsms-entra/releases/tag/epp-packages-6-1-python)) |
+| Source version (`$revision`) | `7de6dfe533c3835c11c26f0de13aa2fff04a2071` |
+| SHA-256 checksum | `1fe7e47db19f1b860ede9f471a76bb7c92783019e941a2972aba28366059186d` |
 
 ## How it works
 
@@ -54,7 +56,7 @@ We recommend a separate kwtSMS account for Entra sign-in codes with only the cre
 
 1. Run Microsoft's setup script in Azure Cloud Shell as described in [Step 2: Deploy the integration](docs/Set%20up%20SMS%20and%20voice%20with%20your%20own%20telephony%20provider%20by%20using%20APIs%20-%20BYOT.md#step-2-deploy-the-integration). Use these values:
    - `$repository = 'kwtsms/kwtsms-entra'`
-   - `$revision`, `-PackagePath`: from the release (see Status above)
+   - `$revision`: the source version in the table above. `-PackagePath`: `https://github.com/kwtsms/kwtsms-entra/releases/download/epp-packages-6-1-python/released-package.zip`. Use the Python package only: the JavaScript and .NET packages do not contain kwtSMS.
    - `-Provider 'kwtsms' -Language 'python'`
 2. Microsoft recommends the Azure region closest to your tenant's Microsoft Entra region, and the Flex Consumption plan with one always-ready instance. The kwtSMS API is hosted in the United States and the Function waits at most 2.5 seconds for it.
 3. Setup asks for two settings:
