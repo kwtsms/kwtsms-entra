@@ -1,5 +1,9 @@
 # External phone provider Azure Functions sample
 
+> **kwtSMS fork.** This repository adds a kwtSMS adapter (provider ID `kwtsms`, Python) so Microsoft Entra ID can
+> send SMS sign-in codes through a kwtSMS account. Customer setup: [KWTSMS-SETUP.md](KWTSMS-SETUP.md).
+> Everything below is Microsoft's original sample documentation.
+
 This external phone provider (EPP) sample connects Microsoft Entra ID to a phone provider for
 SMS and voice one-time passwords (OTPs). It includes **Infobip, Soprano, and Telesign** adapters
 that use **OAuth through managed identity federation**.

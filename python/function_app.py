@@ -19,6 +19,7 @@ from src.provider import (
     to_endpoint_http_status,
 )
 from src.providers.infobip import InfobipProvider
+from src.providers.kwtsms import KwtSmsProvider
 from src.providers.soprano import SopranoProvider
 from src.providers.telesign import TelesignProvider
 from src.secrets import SecretResolver
@@ -27,7 +28,7 @@ app = func.FunctionApp()
 
 _providers = {
     provider.name: provider
-    for provider in (InfobipProvider(), TelesignProvider(), SopranoProvider())
+    for provider in (InfobipProvider(), TelesignProvider(), SopranoProvider(), KwtSmsProvider())
 }
 _credentials = CredentialTokenService(SecretResolver())
 _decryptor = JweDecryptor(os.environ)
@@ -117,6 +118,8 @@ def _send_to_provider(delivery, log):
 
 
 # Azure Easy Auth must enforce authentication; local handler calls are anonymous.
+# Setup waits for a function with this name; without it Azure uses the Python name, send_otp.
+@app.function_name(name="SendOtp")
 @app.route(route="SendOtp", methods=["POST"], auth_level=func.AuthLevel.ANONYMOUS)
 def send_otp(req: func.HttpRequest, context: func.Context = None) -> func.HttpResponse:
     started = time.monotonic()

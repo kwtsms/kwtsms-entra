@@ -18,8 +18,8 @@ var usesOAuth = providerSettings.EPP_PROVIDER_AUTH_MODE == 'oauth'
 var runtimes = {
   javascript: {
     worker: 'node'
-    stack: 'NODE|22'
-    version: '22'
+    stack: 'NODE|24'
+    version: '24'
   }
   dotnet: {
     worker: 'dotnet-isolated'

@@ -294,6 +294,9 @@ try {
             $inner = ($template.resources | Where-Object type -eq 'Microsoft.Resources/deployments').properties.template
             Assert (($inner.parameters.servicePlan.allowedValues -join ',') -ceq 'FC1,EP1') 'Bicep must restrict service plans to the two offered SKUs.'
             Assert ($inner.variables.isFlexConsumption -ceq "[equals(parameters('servicePlan'), 'FC1')]") 'The Flex condition must use the selected SKU.'
+            $javascriptRuntime = $inner.variables.runtimes.javascript
+            Assert ($javascriptRuntime.worker -ceq 'node' -and $javascriptRuntime.stack -ceq 'NODE|24' -and
+                $javascriptRuntime.version -ceq '24') 'Both hosting plans must target Node.js 24.'
             $dotnetRuntime = $inner.variables.runtimes.dotnet
             Assert ($dotnetRuntime.worker -ceq 'dotnet-isolated' -and $dotnetRuntime.stack -ceq 'DOTNET-ISOLATED|10.0' -and
                 $dotnetRuntime.version -ceq '10.0') 'Both hosting plans must target .NET 10 isolated.'

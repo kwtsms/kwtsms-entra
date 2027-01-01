@@ -8,7 +8,7 @@ This reference describes the shipped runtimes, packages, settings, and provider 
 
 | Runtime | Azure target | Guide |
 | --- | --- | --- |
-| JavaScript | Node.js 22, Functions v4 | [JavaScript](javascript/README.md) |
+| JavaScript | Node.js 24, Functions v4 | [JavaScript](javascript/README.md) |
 | C# | .NET 10 isolated worker, Functions v4 | [C#](dotnet/README.md) |
 | Python | Python 3.11, Functions v4 | [Python](python/README.md) |
 
@@ -60,7 +60,7 @@ Run the selected script from the repository root:
 
 | Runtime | Prerequisites | Command | Output |
 | --- | --- | --- | --- |
-| JavaScript | PowerShell 7+, Node.js 20 or 22, npm | `.\package-javascript.ps1` | `artifacts/javascript/released-package.zip` |
+| JavaScript | PowerShell 7+, Node.js 24, npm | `.\package-javascript.ps1` | `artifacts/javascript/released-package.zip` |
 | C# | PowerShell 7+, .NET 10 SDK | `.\package-dotnet.ps1` | `artifacts/dotnet/released-package.zip` |
 | Python | Linux x64, PowerShell 7+, Python 3.11, pip | `.\package-python.ps1` | `artifacts/python/released-package.zip` |
 
